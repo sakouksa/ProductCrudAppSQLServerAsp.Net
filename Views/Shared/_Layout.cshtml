@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - UHSTG8_ProductCrudAppSQLServer</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/UHSTG8_ProductCrudAppSQLServer.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
+    <link rel="stylesheet" href="~/css/index.css" />
+
+</head>
+<style>
+    body {
+        background-color: #f7f9fc;
+        /* ផ្ទៃខាងក្រោយពណ៌ប្រផេះស្រាលៗ ដើម្បីអោយ Header អណ្តែតច្បាស់ */
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Floating Navbar Style */
+    .navbar-floating {
+        background-color: #ffffff;
+        border-radius: 50px;
+        /* ធ្វើអោយកោងខ្លាំងដូចគ្រាប់ថ្នាំ (Pill shape) */
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        /* Shadow ស្រាលៗ */
+        padding: 12px 30px;
+        margin-top: 20px;
+        /* គម្លាតពីខាងលើ */
+        margin-bottom: 30px;
+    }
+
+    /* Logo Style */
+    .brand-text {
+        font-weight: 800;
+        font-size: 1.4rem;
+        color: #212529;
+        letter-spacing: -0.5px;
+    }
+
+    /* Navigation Links (Center) */
+    .navbar-nav .nav-link {
+        font-weight: 600;
+        color: #555 !important;
+        font-size: 0.95rem;
+        margin: 0 10px;
+        transition: color 0.3s;
+    }
+
+    .navbar-nav .nav-link:hover {
+        color: #205e52 !important;
+        /* Dark Green ពេលដាក់ Mouse */
+    }
+
+    .navbar-nav .nav-link.active {
+        color: #205e52 !important;
+        /* Dark Green សម្រាប់ទំព័រដែលកំពុងបើក */
+    }
+
+    /* "Get Started" Button Style (Used for Profile/Logout) */
+    .btn-pill-action {
+        background-color: #205e52;
+        /* ពណ៌បៃតងចាស់ដូចក្នុងរូប */
+        color: #ffffff;
+        border-radius: 30px;
+        padding: 8px 25px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: background-color 0.3s;
+        border: none;
+    }
+
+    .btn-pill-action:hover {
+        background-color: #17423a;
+        color: #ffffff;
+    }
+</style>
+
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar navbar-expand-lg navbar-floating">
+                <div class="container-fluid px-0">
+
+                    <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                        <span class="brand-text">The<span style="color:#205e52;">Property</span></span>
+                    </a>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse justify-content-center" id="navContent">
+                        <ul class="navbar-nav mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" asp-controller="Products" asp-action="Index">Products</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav align-items-center">
+
+                            <li class="nav-item ms-3">
+                                <vc:cart-summary></vc:cart-summary>
+                            </li>
+
+                            <li class="nav-item ms-2">
+                                <a class="btn btn-dark rounded-pill px-4" href="#">Get Started</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - UHSTG8_ProductCrudAppSQLServer - <a asp-area="" asp-controller="Home"
+                asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        // កំណត់ Style របស់ Toast
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end', // បង្ហាញនៅជ្រុងខាងស្តាំ ខាងលើ
+            showConfirmButton: false,
+            timer: 3000,         // បង្ហាញ 3 វិនាទី
+            timerProgressBar: true,
+            background: '#fff',  // ផ្ទៃពណ៌ស
+            color: '#333',       // អក្សរពណ៌ខ្មៅ
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer)
+                toast.addEventListener('mouseleave', Swal.resumeTimer)
+            },
+            customClass: {
+                popup: 'beautiful-toast' // Class សម្រាប់តុងតែងបន្ថែម (Optional)
+            }
+        });
+
+        // --- ផ្នែកបម្លែងពី Laravel Blade មក ASP.NET Razor ---
+
+        // ករណីជោគជ័យ (Success)
+        @if (TempData["Success"] != null)
+            {
+                <text>
+                    Toast.fire({
+                        icon: 'success',
+                    title: '@TempData["Success"]'
+                                                                                });
+                </text>
+        }
+
+            // ករណីបរាជ័យ (Error)
+            @if (TempData["Error"] != null)
+            {
+                <text>
+                    Toast.fire({
+                        icon: 'error',
+                    title: '@TempData["Error"]'
+                                                                                });
+                </text>
+        }
+    </script>
+
+    <style>
+        .beautiful-toast {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+            border-radius: 8px !important;
+            border-left: 5px solid #28a745;
+            /* ពណ៌បៃតងនៅគែមឆ្វេង */
+            padding: 15px !important;
+        }
+
+        /* ប្តូរពណ៌គែមឆ្វេងពេល Error */
+        .swal2-icon-error+.beautiful-toast {
+            border-left: 5px solid #dc3545;
+        }
+    </style>
+</body>
+
+</html>

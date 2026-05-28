@@ -1,0 +1,16 @@
+@model ProductCrudApp.Models.Product
+@{
+    ViewData["Title"] = "Details";
+}
+<h2>Product Details</h2>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title
+">@Model.Name</h5>
+        <h6 class="card-subtitle mb-2 text-muted">Category: @Model.Category</h6>
+        <p class="card-text">Price: $@Model.Price</p>
+        <p class="card-text">Stock: @Model.Stock</p>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>

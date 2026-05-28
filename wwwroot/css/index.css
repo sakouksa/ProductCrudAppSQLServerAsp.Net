@@ -1,0 +1,165 @@
+/* --- Unified Dashboard Styles (Products & Categories) --- */
+
+/* Filter Card */
+.filter-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #eef0f3;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+/* Form Elements */
+.form-label-sm {
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: #555;
+    margin-bottom: 6px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-control-custom, .form-select-custom {
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    background-color: #fff;
+}
+
+.form-control-custom:focus, .form-select-custom:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+/* Buttons */
+.btn-apply {
+    background-color: #fff;
+    border: 1px solid #0d6efd;
+    color: #0d6efd;
+    border-radius: 4px;
+    padding: 7px 20px;
+    font-weight: 500;
+}
+.btn-apply:hover { background-color: #0d6efd; color: #fff; }
+
+.btn-clear {
+    background-color: #fff;
+    border: 1px solid #6c757d;
+    color: #6c757d;
+    border-radius: 4px;
+    padding: 7px 20px;
+}
+.btn-clear:hover { background-color: #6c757d; color: #fff; }
+
+.btn-upload-excel {
+    color: #198754;
+    border: 1px solid #198754;
+    background: #fff;
+    border-radius: 4px;
+    padding: 8px 15px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-upload-excel:hover { background-color: #198754; color: #fff; }
+
+.btn-create-new {
+    background-color: #0d6efd;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-create-new:hover { background-color: #0b5ed7; color: #fff; }
+
+/* Table Styling */
+.table-container {
+    background-color: #fff;
+    border-radius: 8px;
+    border: 1px solid #eef0f3;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.table-display thead th {
+    background-color: #f9fafb;
+    color: #4b5563;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    border-bottom: 2px solid #e5e7eb;
+    padding: 15px 10px;
+}
+
+.table-display tbody td {
+    vertical-align: middle;
+    padding: 15px 10px;
+    border-bottom: 1px solid #f2f2f2;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Action Buttons */
+.btn-table-action {
+    border: 1px solid #dee2e6;
+    background-color: #fff;
+    color: #666;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-right: 5px;
+    display: inline-block;
+    transition: all 0.2s;
+}
+.btn-table-action:hover {
+    border-color: #0d6efd;
+    color: #0d6efd;
+    background-color: #f8f9fa;
+}
+
+/* Specific Delete Button Style */
+.btn-table-delete {
+    border: 1px solid #dee2e6;
+    background-color: #fff;
+    color: #dc3545;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-table-delete:hover {
+    background-color: #fef2f2;
+    color: #dc3545;
+    border-color: #fca5a5;
+}
+
+/* Status Badges */
+.badge-status-active {
+    background-color: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.badge-status-inactive {
+    background-color: #f3f4f6;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
